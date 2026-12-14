@@ -1,8 +1,8 @@
-"""Henter filament fra Materie X (materiex.no) via Google Shopping-feeden og skriver data/materiex.csv.
+"""Henter filament fra 3D Stedet (3dstedet.no, tidligere Materie X) via Google Shopping-feeden og skriver data/3dstedet.csv.
 
 Bruk:
-    python tools/materiex_feed.py [data/materiex.csv]                    # henter https://materiex.no/gshopping.xml
-    python tools/materiex_feed.py data/materiex.csv --sample feed.xml    # leser en lagret feed (uten nett)
+    python tools/stedet_feed.py [data/3dstedet.csv]                    # henter https://3dstedet.no/gshopping.xml
+    python tools/stedet_feed.py data/3dstedet.csv --sample feed.xml    # leser en lagret feed (uten nett)
 
 Feeden er RSS med g:-felt. Hver <item> er en variant (farge) med egen pris, lager og bilde.
 Utdata har kolonnene Lenke,Bilde,Navn,Farge,Pris,Førpris,Lager, slik malen i config/stores.json forventer.
@@ -19,7 +19,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 
-FEED = "https://materiex.no/gshopping.xml"
+FEED = "https://3dstedet.no/gshopping.xml"
 UA = "Filamentsok/1.0 (prissammenligning; +https://xn--filamentsk-8cb.no)"
 G = "{http://base.google.com/ns/1.0}"
 NOT_FILAMENT = re.compile(r"resin|harpiks|tørk|dryer|dry box|hotend|dyse|nozzle|plate|byggeplate|printer\b|sensor|verktøy|lim\b", re.I)
@@ -117,10 +117,10 @@ def main(argv):
     if "--sample" in argv:
         src = argv[argv.index("--sample") + 1]
         rest = [a for a in args if a != src]
-        dst = rest[0] if rest else "data/materiex.csv"
+        dst = rest[0] if rest else "data/3dstedet.csv"
         data = Path(src).read_bytes()
     else:
-        dst = args[0] if args else "data/materiex.csv"
+        dst = args[0] if args else "data/3dstedet.csv"
         data = fetch(FEED)
     print(f"Skrev {convert(data, dst)} rader til {dst}")
 

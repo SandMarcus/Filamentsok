@@ -2,6 +2,9 @@
 
 Versjonsnummeret (`config/version.json`) vises nederst på alle sider. Det økes når siden endres, men ikke for vanlige prisoppdateringer.
 
+## 1.7 (14.12.2026)
+- Materie X heter nå 3D Stedet (3dstedet.no). Prisene hentes fra butikkens nye Google Shopping-feed, og lenkene går til den nye nettadressen. Prishistorikken til gamle Materie X-tilbud starter på nytt.
+
 ## 1.6 (11.11.2026)
 - Ny butikk: 3DFixit (3dfixit.no), filament 1,75 mm. Prisene hentes automatisk hver natt fra butikkens åpne Store API, på samme måte som NorMax3D og Stratum3D.
 

@@ -86,7 +86,7 @@ def test_feeds_publisert_sjekk():
 def test_main_skriver_fetch_og_restore(tmp_path, monkeypatch, capsys):
     out = tmp_path / "out.txt"
     ch = tmp_path / "changed.txt"
-    ch.write_text("tools/materiex_feed.py\nREADME.md\n", encoding="utf-8")
+    ch.write_text("tools/stedet_feed.py\nREADME.md\n", encoding="utf-8")
     monkeypatch.setenv("EVENT_NAME", "push")
     monkeypatch.setenv("INPUTS_JSON", "{}")
     monkeypatch.setenv("GITHUB_OUTPUT", str(out))
@@ -94,5 +94,5 @@ def test_main_skriver_fetch_og_restore(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(s, "feeds_published", lambda site, **kw: True)
     s.main(["--changed", str(ch)])
     lines = dict(l.split("=", 1) for l in out.read_text(encoding="utf-8").splitlines())
-    assert lines["fetch"] == "materiex" and lines["restore"].split() == ALLE
-    assert "Hentes på nytt: materiex" in capsys.readouterr().out
+    assert lines["fetch"] == "stedet" and lines["restore"].split() == ALLE
+    assert "Hentes på nytt: stedet" in capsys.readouterr().out
