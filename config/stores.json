@@ -116,10 +116,11 @@
       "empty_stock": "Utsolgt"
     },
     {
-      "id": "materiex",
-      "name": "Materie X",
-      "home": "https://materiex.no/",
-      "file": "data/materiex.csv",
+      "id": "stedet",
+      "name": "3D Stedet",
+      "home": "https://3dstedet.no/",
+      "file": "data/3dstedet.csv",
+      "optional_file": true,
       "columns": {
         "url": "Lenke",
         "image": "Bilde",

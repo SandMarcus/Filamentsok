@@ -164,9 +164,9 @@ Polyalkemi har ingen åpen feed, så `tools/polyalkemi_feed.py` leser de vanlige
 
 `pages.yml` kjører dette bare nattlig og ved manuell start, ikke ved hver push, fordi det tar lang tid. Kjør for hånd: `python tools/polyalkemi_feed.py data/polyalkemi.csv`. Med `--no-price` oppdateres bare lager og nye varer, og prisene hentes fra forrige fil. Vil du heller ha en egen prisfil fra butikken, kan du lagre den som `data/polyalkemi.csv` i samme kolonner.
 
-### Materie X (automatisk henting)
+### 3D Stedet (automatisk henting, tidligere Materie X)
 
-Materie X publiserer en Google Shopping-feed på `https://materiex.no/gshopping.xml`. `tools/materiex_feed.py` leser den, beholder produkter med produkttype «Filament» og skriver `data/materiex.csv` (én rad per farge, med pris, `sale_price` som pris og vanlig pris som `Førpris`, og lager). `pages.yml` kjører skriptet hver natt. Test uten nett: `python tools/materiex_feed.py data/materiex.csv --sample feed.xml`. Filen som ligger i repoet er en startfil og erstattes ved første kjøring.
+3D Stedet (tidligere Materie X) publiserer en Google Shopping-feed på `https://3dstedet.no/gshopping.xml`. `tools/stedet_feed.py` leser den, beholder produkter med produkttype «Filament» og skriver `data/3dstedet.csv` (én rad per farge, med pris, `sale_price` som pris og vanlig pris som `Førpris`, og lager). `pages.yml` kjører skriptet hver natt. Test uten nett: `python tools/stedet_feed.py data/3dstedet.csv --sample feed.xml`. Butikken har ingen startfil i repoet (`optional_file`): `data/3dstedet.csv` lages av første kjøring, og til da hoppes den over. Prishistorikken til gamle Materie X-tilbud følger ikke med, siden nettadressene (og dermed nøklene i `history.json`) er nye.
 
 I malen heter nøkkelen for førpris `was`. Eldre filer med to priser (`sale_price` og `onsale`) kan fortsatt leses.
 

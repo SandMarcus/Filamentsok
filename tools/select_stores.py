@@ -27,7 +27,7 @@ STORES = {
     "elefun": {"input": "hent_elefun", "tools": ["tools/elefun_feed.py"]},
     "nm3d": {"input": "hent_normax3d", "tools": ["tools/nm3d_feed.py"]},
     "stratum": {"input": "hent_stratum3d", "tools": ["tools/stratum_feed.py", "tools/nm3d_feed.py"]},
-    "materiex": {"input": "hent_materiex", "tools": ["tools/materiex_feed.py"]},
+    "stedet": {"input": "hent_3dstedet", "tools": ["tools/stedet_feed.py"]},
     "multicom": {"input": "hent_multicom", "tools": ["tools/multicom_feed.py"]},
     "tonerweb": {"input": "hent_tonerweb", "tools": ["tools/tonerweb_feed.py"]},
     "filamentfabrikken": {"input": "hent_filamentfabrikken", "tools": ["tools/filamentfabrikken_feed.py"]},

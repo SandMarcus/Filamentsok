@@ -24,8 +24,8 @@ on:
         description: "Hent Stratum3D på nytt (ellers beholdes siste publiserte priser)"
         type: boolean
         default: true
-      hent_materiex:
-        description: "Hent Materie X på nytt (ellers beholdes siste publiserte priser)"
+      hent_3dstedet:
+        description: "Hent 3D Stedet på nytt (ellers beholdes siste publiserte priser)"
         type: boolean
         default: true
       hent_multicom:
@@ -113,10 +113,10 @@ jobs:
         if: contains(format(' {0} ', steps.sel.outputs.fetch), ' stratum ')
         continue-on-error: true
         run: python tools/stratum_feed.py data/stratum3d.csv
-      - name: Hent Materie X (Google Shopping-feed)
-        if: contains(format(' {0} ', steps.sel.outputs.fetch), ' materiex ')
+      - name: Hent 3D Stedet (Google Shopping-feed)
+        if: contains(format(' {0} ', steps.sel.outputs.fetch), ' stedet ')
         continue-on-error: true
-        run: python tools/materiex_feed.py data/materiex.csv
+        run: python tools/stedet_feed.py data/3dstedet.csv
       - name: Hent Multicom (kategorisiden)
         if: contains(format(' {0} ', steps.sel.outputs.fetch), ' multicom ')
         continue-on-error: true
