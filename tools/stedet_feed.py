@@ -94,7 +94,10 @@ def rows_from_feed(xml_bytes):
 
 
 def convert(xml_bytes, dst):
-    rows = rows_from_feed(xml_bytes)
+    return write_rows(rows_from_feed(xml_bytes), dst)
+
+
+def write_rows(rows, dst):
     if not rows:
         raise SystemExit("Fant ingen filamentrader i feeden. Filen ble ikke skrevet.")
     seen, uniq = set(), []

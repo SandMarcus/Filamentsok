@@ -241,6 +241,24 @@
         "was": "Førpris",
         "stock": "Lager"
       }
+    },
+    {
+      "id": "lageret",
+      "name": "Filamentlageret",
+      "home": "https://filamentlageret.no/",
+      "file": "data/filamentlageret.csv",
+      "optional_file": true,
+      "columns": {
+        "url": "Lenke",
+        "image": "Bilde",
+        "name": [
+          "Navn"
+        ],
+        "color": "Farge",
+        "price": "Pris",
+        "was": "Førpris",
+        "stock": "Lager"
+      }
     }
   ]
 }
