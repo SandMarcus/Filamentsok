@@ -52,6 +52,10 @@ on:
         description: "Hent 3DFixit på nytt (ellers beholdes siste publiserte priser)"
         type: boolean
         default: true
+      hent_filamentlageret:
+        description: "Hent Filamentlageret på nytt (ellers beholdes siste publiserte priser)"
+        type: boolean
+        default: true
       hent_polyalkemi:
         description: "Hent Polyalkemi på nytt (tar ca. 17 minutter, ellers beholdes siste publiserte priser)"
         type: boolean
@@ -117,6 +121,10 @@ jobs:
         if: contains(format(' {0} ', steps.sel.outputs.fetch), ' stedet ')
         continue-on-error: true
         run: python tools/stedet_feed.py data/3dstedet.csv
+      - name: Hent Filamentlageret (Google Shopping-feed)
+        if: contains(format(' {0} ', steps.sel.outputs.fetch), ' lageret ')
+        continue-on-error: true
+        run: python tools/lageret_feed.py data/filamentlageret.csv
       - name: Hent Multicom (kategorisiden)
         if: contains(format(' {0} ', steps.sel.outputs.fetch), ' multicom ')
         continue-on-error: true

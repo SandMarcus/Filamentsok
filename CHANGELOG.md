@@ -2,6 +2,9 @@
 
 Versjonsnummeret (`config/version.json`) vises nederst på alle sider. Det økes når siden endres, men ikke for vanlige prisoppdateringer.
 
+## 1.8 (30.12.2026)
+- Ny butikk: Filamentlageret (filamentlageret.no). Prisene hentes hver natt fra butikkens Google Shopping-feed, og lenkene har `utm_source=filamentsok` så butikken kan se trafikken fra oss.
+
 ## 1.7 (14.12.2026)
 - Materie X heter nå 3D Stedet (3dstedet.no). Prisene hentes fra butikkens nye Google Shopping-feed, og lenkene går til den nye nettadressen. Prishistorikken til gamle Materie X-tilbud starter på nytt.
 

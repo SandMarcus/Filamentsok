@@ -94,5 +94,5 @@ def test_main_skriver_fetch_og_restore(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(s, "feeds_published", lambda site, **kw: True)
     s.main(["--changed", str(ch)])
     lines = dict(l.split("=", 1) for l in out.read_text(encoding="utf-8").splitlines())
-    assert lines["fetch"] == "stedet" and lines["restore"].split() == ALLE
+    assert lines["fetch"] == "stedet lageret" and lines["restore"].split() == ALLE  # Filamentlageret bruker stedet_feed
     assert "Hentes på nytt: stedet" in capsys.readouterr().out

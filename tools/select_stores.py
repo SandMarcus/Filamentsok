@@ -34,6 +34,7 @@ STORES = {
     "dkongen": {"input": "hent_dkongen", "tools": ["tools/dkongen_feed.py", "tools/nm3d_feed.py"]},
     "fjord3d": {"input": "hent_fjord3d", "tools": ["tools/fjord3d_feed.py"]},
     "fixit": {"input": "hent_3dfixit", "tools": ["tools/fixit_feed.py", "tools/nm3d_feed.py"]},
+    "lageret": {"input": "hent_filamentlageret", "tools": ["tools/lageret_feed.py", "tools/stedet_feed.py"]},
     "poly": {"input": "hent_polyalkemi", "tools": ["tools/polyalkemi_feed.py"]},
 }
 SLOW = {"poly"}  # tar opptil 40 minutter, hentes ikke «for sikkerhets skyld»
